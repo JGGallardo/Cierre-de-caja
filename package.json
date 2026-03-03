@@ -1,16 +1,24 @@
 {
   "name": "cierre-de-caja",
   "version": "0.0.0",
+  "main": "electron/main.js",
+  "private": true,
+  "packageManager": "npm@11.9.0",
+
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "serve:ssr:cierre-de-caja": "node dist/cierre-de-caja/server/server.mjs"
+    "serve:ssr:cierre-de-caja": "node dist/cierre-de-caja/server/server.mjs",
+
+    "electron": "electron .",
+    "electron-dev": "concurrently \"ng serve\" \"wait-on http://localhost:4200 && electron .\"",
+    "build-angular": "ng build",
+    "electron-build": "npm run build-angular && electron-builder"
   },
-  "private": true,
-  "packageManager": "npm@11.9.0",
+
   "dependencies": {
     "@angular/common": "^21.2.0",
     "@angular/compiler": "^21.2.0",
@@ -24,15 +32,33 @@
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },
+
   "devDependencies": {
     "@angular/build": "^21.2.0",
     "@angular/cli": "^21.2.0",
     "@angular/compiler-cli": "^21.2.0",
     "@types/express": "^5.0.1",
     "@types/node": "^20.17.19",
+    "concurrently": "^9.2.1",
+    "electron": "^40.6.1",
+    "electron-builder": "^26.8.1",
     "jsdom": "^28.0.0",
     "prettier": "^3.8.1",
     "typescript": "~5.9.2",
-    "vitest": "^4.0.8"
+    "vitest": "^4.0.8",
+    "wait-on": "^9.0.4"
+  },
+
+  "build": {
+    "appId": "com.cierredecaja.app",
+    "productName": "CierreDeCaja",
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "node_modules/**/*"
+    ],
+    "win": {
+      "target": "nsis"
+    }
   }
 }
